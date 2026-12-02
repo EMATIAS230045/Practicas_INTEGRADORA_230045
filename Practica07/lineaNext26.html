@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Línea de tiempo interactiva del 2.º Congreso Internacional NEXT UTXJ 2026 — Programa oficial de actividades del 23 al 27 de noviembre.">
+<title>Congreso NEXT UTXJ 2026 · Línea de Tiempo Interactiva</title>
+<style>
+:root{--wine:#e0486d;--wine-d:#951d3d;--teal:#2dd4bf;--teal-d:#14b8a6;--ink:#e6edf3;--muted:#8b96a5;--line:#1f2733;--surface:#11161f;--wash:#090c10;--radius:18px;--shadow:0 16px 40px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090c10;background-image:radial-gradient(rgba(45,212,191,.04) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(45,212,191,.45);outline-offset:2px}
+
+.outer{max-width:1300px;margin:auto;padding:0 28px}
+.nav{background:rgba(13,17,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.navinner{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}.navbrand{display:flex;gap:12px;align-items:center}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(140deg,var(--wine-d) 49%,var(--teal-d) 50%);position:relative;box-shadow:0 0 18px rgba(45,212,191,.2)}.brandmark:after{content:"N";position:absolute;inset:0;display:grid;place-items:center;font-size:23px;color:#fff;font-weight:900}.brandtitle{font-weight:850;letter-spacing:-.045em;font-size:18px;color:#f0f6fc}.brandsub{display:block;font-weight:550;letter-spacing:.08em;color:var(--muted);font-size:9.5px;margin-top:2px}.navright{display:flex;align-items:center;gap:13px}.tagdemo{border:1px solid rgba(45,212,191,.28);background:rgba(45,212,191,.08);color:var(--teal);border-radius:999px;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:.04em}
+
+.hero{background:linear-gradient(125deg,#120a10 0%,#260c19 52%,#0c1a1e 100%);border-bottom:1px solid var(--line);color:#fff;overflow:hidden;position:relative}.hero:before{content:"";position:absolute;border:1px solid rgba(255,255,255,.07);height:620px;width:620px;border-radius:50%;right:-190px;top:-395px;box-shadow:0 0 0 80px rgba(45,212,191,.02),0 0 0 155px rgba(224,72,109,.02)}.hero:after{content:"";position:absolute;bottom:-10px;right:33%;width:300px;height:190px;background:radial-gradient(ellipse,rgba(45,212,191,.16),transparent 68%);pointer-events:none}.heroinner{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:start;gap:30px;padding-top:54px;padding-bottom:58px;position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d6b8c2}.tinyline{display:inline-block;width:27px;height:2px;background:var(--teal)}.hero h1{font-size:clamp(37px,4vw,61px);letter-spacing:-.052em;line-height:1.03;margin:20px 0 17px;max-width:740px;font-weight:800;color:#fff}.hero h1 span{color:var(--teal)}.hero p{color:#b8c2cc;max-width:670px;line-height:1.6;font-size:14px;margin:0}.heroinfo{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.heroinfo span{border:1px solid rgba(255,255,255,.14);padding:8px 12px;border-radius:999px;font-size:11px;color:#e6edf3;display:inline-flex;align-items:center;gap:7px;background:rgba(17,22,31,.65)}
+
+.content{position:relative;margin-top:-23px;padding-bottom:45px}
+.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 30px}.stat{padding:19px 23px;display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.statnum{font-size:34px;font-weight:830;letter-spacing:-.065em;color:var(--wine)}.stattext{font-size:11px;color:var(--muted);line-height:1.5;font-weight:600}.stattext strong{display:block;font-size:12px;color:var(--ink)}
+
+.sectiontop{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:36px 0 20px}.sectiontop h2{font-size:28px;letter-spacing:-.05em;margin:6px 0 4px;color:#f0f6fc}.sectiontop p{font-size:12px;color:var(--muted);margin:0}
+
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:98px;display:flex;flex-direction:column;gap:15px}.sidebox{padding:22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.sidetitle{font-size:12px;font-weight:850;letter-spacing:-.01em;margin-bottom:15px;color:#f0f6fc}
+.dayfilters{display:flex;flex-direction:column;gap:4px}.daybtn{width:100%;background:transparent;border:0;color:var(--muted);display:flex;align-items:center;justify-content:space-between;text-align:left;padding:11px 12px;border-radius:9px;font-size:12px;font-weight:680;transition:background .15s,color .15s}.daybtn:hover{background:#18202c;color:#e6edf3}.daybtn.selected{background:rgba(45,212,191,.12);color:var(--teal)}.count{font-size:10px;font-weight:820;background:#1a222e;border-radius:15px;padding:3px 8px;color:var(--muted)}.daybtn.selected .count{color:var(--teal);background:rgba(45,212,191,.18)}
+.sidediv{height:1px;background:var(--line);margin:20px 0}.sidebarlabel{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.typefilter{width:100%;border:1px solid #283242;color:var(--ink);border-radius:10px;background:#0d1118;padding:11px;font-size:12px}
+.legenditem{display:flex;gap:10px;align-items:center;margin-top:13px;font-size:11.5px;color:var(--muted)}.dot{display:block;height:9px;width:9px;border-radius:50%;flex:none}.dot.wine{background:var(--wine);box-shadow:0 0 8px rgba(224,72,109,.5)}.dot.teal{background:var(--teal);box-shadow:0 0 8px rgba(45,212,191,.5)}.dot.gold{background:#e6b84c;box-shadow:0 0 8px rgba(230,184,76,.45)}.dot.indigo{background:#858df2;box-shadow:0 0 8px rgba(133,141,242,.45)}.dot.gray{background:#8b949e}
+
+.timeline{min-width:0;position:relative;padding-left:35px;padding-bottom:12px}.timeline:before{content:"";position:absolute;top:26px;bottom:28px;left:15px;width:2px;background:linear-gradient(180deg,var(--teal),#22353d 80%,transparent)}
+.daygroup{margin-bottom:19px}.daylabel{display:flex;align-items:center;gap:13px;margin:0 0 16px 0;position:relative}.daylabel:before{content:"";position:absolute;left:-27px;width:12px;height:12px;border:3px solid var(--teal);border-radius:50%;background:#090c10;box-shadow:0 0 0 5px rgba(45,212,191,.14);box-sizing:border-box}.daylabel strong{font-size:14px;color:#f0f6fc;letter-spacing:-.02em}.daylabel em{font-size:10px;font-style:normal;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;font-weight:800}.daylabel .separator{width:1px;height:13px;background:#283242}
+
+.eventcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 13px;box-shadow:0 8px 24px rgba(0,0,0,.35);position:relative;overflow:visible;transition:border-color .18s}
+.eventcard:hover{border-color:#2c384a}
+.eventcard:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#090c10;border:3px solid var(--wine);left:-27px;top:28px;box-sizing:border-box}
+.eventcard[data-type="taller"]:before{border-color:var(--teal)}
+.eventcard[data-type="magistral"]:before{border-color:#e6b84c}
+.eventcard[data-type="demostracion"]:before{border-color:#858df2}
+.eventcard[data-type="receso"]:before{border-color:#8b949e}
+.eventcard:after{content:"";position:absolute;width:18px;height:1px;background:#263442;left:-18px;top:33px}
+.eventhead{padding:21px 24px 18px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.eventtitle{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.026em;margin:9px 0 10px;max-width:665px;color:#f0f6fc}
+.metadata{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.typepill,.statuspill{font-size:10px;display:inline-flex;align-items:center;gap:5px;font-weight:800;border-radius:6px;padding:5px 9px;background:rgba(45,212,191,.13);color:#4eead6;border:1px solid rgba(45,212,191,.3)}
+.timepill{font-size:10px;display:inline-flex;align-items:center;gap:5px;font-weight:760;border-radius:6px;padding:5px 8px}
+.typepill.conferencia{background:rgba(224,72,109,.14);color:#ff7b9a;border:1px solid rgba(224,72,109,.25)}
+.typepill.taller{background:rgba(45,212,191,.13);color:#4eead6;border:1px solid rgba(45,212,191,.25)}
+.typepill.magistral{background:rgba(230,184,76,.14);color:#f3cf76;border:1px solid rgba(230,184,76,.25)}
+.typepill.demostracion{background:rgba(133,141,242,.15);color:#a6acff;border:1px solid rgba(133,141,242,.28)}
+.typepill.receso{background:rgba(139,148,158,.14);color:#b1bac4;border:1px solid rgba(139,148,158,.25)}
+.timepill{background:#18202c;color:#9aa5b1;border:1px solid #242e3d}
+.presenter{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11.5px;margin-top:4px}.presenter b{color:#cdd6e0;font-weight:750}
+
+.archify{padding:0 24px 19px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.archcell{border-radius:11px;padding:14px 15px;min-width:0;background:#0d1219;border:1px solid #1e2736}
+.archcell:nth-child(1){background:linear-gradient(180deg,rgba(224,72,109,.06),#0d1219);border-color:rgba(224,72,109,.2)}
+.archcell:nth-child(2){background:linear-gradient(180deg,rgba(45,212,191,.06),#0d1219);border-color:rgba(45,212,191,.2)}
+.archcell:nth-child(3){background:linear-gradient(180deg,rgba(133,141,242,.06),#0d1219);border-color:rgba(133,141,242,.2)}
+.archtag{text-transform:uppercase;letter-spacing:.085em;font-size:9px;font-weight:900;color:#ff7b9a;margin-bottom:8px}
+.archcell:nth-child(2) .archtag{color:#4eead6}
+.archcell:nth-child(3) .archtag{color:#a6acff}
+.archtext{font-size:12px;line-height:1.58;color:#cdd6e0;overflow-wrap:anywhere;white-space:pre-line}
+
+.reflbox{padding:0 24px 15px}
+.reflbox details{background:#0d1219;border:1px solid #1e2736;border-radius:10px;padding:12px 14px}
+.reflbox summary{font-size:11px;font-weight:800;color:var(--teal);cursor:pointer;letter-spacing:.03em}
+.reflbox textarea{width:100%;background:#090c10;border:1px solid #263142;border-radius:8px;padding:10px;margin-top:8px;min-height:60px;font-size:12px;resize:vertical;color:#e6edf3;line-height:1.5}
+
+.evidencebox{padding:0 24px 18px}
+.evidencebox .evlabel{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff7b9a;margin-bottom:8px}
+.evidencebox .evimg-wrap{background:#0d1219;border:1px dashed #2a3546;border-radius:11px;padding:10px;text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center}
+.evidencebox img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
+.evplaceholder{color:#8b96a5;font-size:12px;font-style:italic;padding:18px;text-align:center;line-height:1.5}
+.evplaceholder strong{color:#e6edf3}
+
+.cardfooter{border-top:1px solid var(--line);padding:11px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.cardfooter small{color:#6f7b8a;font-size:10px}
+.toggle-details{font-size:11px;color:var(--teal);font-weight:780;background:none;border:0;padding:3px}.toggle-details:hover{text-decoration:underline}
+.eventcard .archify,.eventcard .reflbox,.eventcard .evidencebox{display:none}
+.eventcard.expanded .archify,.eventcard.expanded .reflbox,.eventcard.expanded .evidencebox{display:grid}
+.eventcard.expanded .evidencebox{display:block}
+
+.footer{margin-top:22px;background:#0d1118;border-top:1px solid var(--line)}.footerinner{text-align:center;padding:25px 12px 23px}.footer p{color:var(--muted);font-size:10px;line-height:1.6;margin:8px auto 15px}
+
+@media(max-width:900px){.workspace{grid-template-columns:185px minmax(0,1fr);gap:15px}.archify{grid-template-columns:1fr}.statrow{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:46px}}
+@media(max-width:660px){.outer{padding:0 17px}.navinner{min-height:70px}.heroinner{grid-template-columns:1fr;padding-top:35px;padding-bottom:45px}.hero h1{font-size:37px}.hero p{font-size:13px}.heroinfo{margin-top:22px}.statrow{grid-template-columns:1fr 1fr;gap:7px}.stat{display:block;padding:14px 10px}.statnum{font-size:28px}.stattext{font-size:9px}.stattext strong{font-size:10px}.sectiontop{align-items:flex-start;flex-direction:column}.sectiontop h2{font-size:24px}.workspace{grid-template-columns:minmax(0,1fr);min-width:0}.sidebar{position:static;min-width:0;width:100%}.timeline{max-width:100%;min-width:0}.sidebox{padding:15px;min-width:0}.dayfilters{flex-direction:row;overflow-x:auto;max-width:100%;min-width:0;width:100%}.daybtn{flex:none;min-width:88px;padding:9px;font-size:10px}.sidebar .sidediv,.sidebar .legenditem,.sidebar .sidebarlabel,.sidebar .typefilter{display:none}.timeline{padding-left:26px}.timeline:before{left:10px}.daylabel:before{left:-22px}.eventcard:before{left:-21px}.eventcard:after{left:-12px;width:12px}.eventhead{padding:18px 15px;grid-template-columns:1fr}.eventtitle{font-size:15px}.archify{padding:0 15px 15px}.cardfooter{padding:10px 15px}.evidencebox{padding:0 15px 15px}}
+
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#17242a}.nav,.sidebar{display:none!important}.hero{background:#fff;color:#263539;border-bottom:4px solid var(--wine-d)}.hero:before,.hero:after{display:none}.hero h1{color:#761a38;font-size:34px}.hero h1 span{color:#0a8b75}.hero p{color:#53646b}.heroinner{padding:14px 0 21px}.workspace{display:block}.timeline{padding-left:30px}.eventcard{background:#fff;border-color:#e0e6e6;break-inside:avoid;margin-bottom:11px;box-shadow:none}.eventtitle{color:#17242a}.eventcard .archify,.eventcard .reflbox,.eventcard .evidencebox{display:grid!important}.eventcard .evidencebox{display:block!important}.footer{margin-top:10px;background:#fff}@page{size:A4;margin:12mm}}
+
+.herologos{display:flex;flex-direction:column;gap:10px;background:rgba(17,22,31,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;backdrop-filter:blur(8px)}
+.herologos-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.herologos img{max-height:44px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.speaker-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--teal);background:#18202c;flex:none}
+.footer-logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin:14px auto}
+.footer-logos-title{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:14px 0 8px}
+.footer-logo-chip{background:rgba(255,255,255,.9);border-radius:10px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;height:38px}
+.footer-logo-chip img{max-height:26px;max-width:90px;width:auto;object-fit:contain}
+.footer-inst{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;margin-top:16px;padding:10px 16px;background:rgba(255,255,255,.88);border-radius:12px;display:inline-flex}
+.footer-inst img{max-height:30px;width:auto;object-fit:contain}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="outer navinner"><div class="navbrand"><div class="brandmark" aria-hidden="true"></div><div><span class="brandtitle">NEXT UTXJ 2026</span><span class="brandsub">PROGRAMA OFICIAL DE ACTIVIDADES</span></div></div><div class="navright"><span class="tagdemo">TECNOLOGÍAS DE LA INFORMACIÓN</span></div></div></header>
+
+<section class="hero"><div class="outer heroinner"><div><div class="eyebrow"><span class="tinyline"></span> 2.º CONGRESO INTERNACIONAL NEXT UTXJ 2026</div><h1>Programa de <span>Actividades.</span></h1><p>Línea de tiempo interactiva con todas las conferencias, talleres, demostraciones y actividades del Congreso NEXT UTXJ 2026. Filtra por día o tipo de actividad y documenta tu participación.</p><div class="heroinfo"><span>◷ &nbsp; 23–27 noviembre 2026</span><span>▣ &nbsp; Tecnologías de la Información</span><span>◌ &nbsp; Xicotepec, Puebla</span></div></div>
+<div class="herologos">
+  <div class="herologos-row">
+    <img src="./Congreso NEXT 2026_files/logo_utxj-DyGWnuRj.png" alt="UTXJ" onerror="this.style.display='none'">
+    <img src="./Congreso NEXT 2026_files/logo_tigrillos-CrMQDM1f.png" alt="Tigrillos" onerror="this.style.display='none'">
+  </div>
+  <div class="herologos-row">
+    <img src="./Congreso NEXT 2026_files/logo_congreso--TsKmQtP.png" alt="Congreso NEXT 2026" onerror="this.style.display='none'">
+  </div>
+</div>
+</div></section>
+
+<main class="content outer">
+
+<div class="statrow">
+<div class="stat"><div class="statnum">5</div><div class="stattext"><strong>Días</strong>Lun, Mar, Mié, Jue, Vie</div></div>
+<div class="stat"><div class="statnum">7</div><div class="stattext"><strong>Conf. Virtuales</strong>Lunes 23</div></div>
+<div class="stat"><div class="statnum">3</div><div class="stattext"><strong>Talleres</strong>Presenciales</div></div>
+<div class="stat"><div class="statnum">14</div><div class="stattext"><strong>Conf. Magistrales</strong>y Presenciales</div></div>
+</div>
+
+<div class="sectiontop"><div><div class="eyebrow"><span class="tinyline"></span> CRONOGRAMA</div><h2>Línea de tiempo interactiva</h2><p>Todas las actividades del programa oficial — 23 al 27 de noviembre de 2026.</p></div></div>
+
+<div class="workspace">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="sidebox">
+<div class="sidetitle">Filtrar por día</div>
+<div class="dayfilters">
+<button class="daybtn selected" data-day="todos">Todos los días <span class="count" id="countAll">24</span></button>
+<button class="daybtn" data-day="lunes">Lun 23 Nov <span class="count" id="countLun">7</span></button>
+<button class="daybtn" data-day="martes">Mar 24 Nov <span class="count" id="countMar">1</span></button>
+<button class="daybtn" data-day="miercoles">Mié 25 Nov <span class="count" id="countMie">6</span></button>
+<button class="daybtn" data-day="jueves">Jue 26 Nov <span class="count" id="countJue">3</span></button>
+<button class="daybtn" data-day="viernes">Vie 27 Nov <span class="count" id="countVie">7</span></button>
+</div>
+<div class="sidediv"></div>
+<div class="sidebarlabel">Filtrar por tipo</div>
+<select class="typefilter" id="typeFilter">
+<option value="todos">Todos los tipos</option>
+<option value="conferencia">Conferencia Virtual</option>
+<option value="taller">Taller Presencial</option>
+<option value="magistral">Conferencia Magistral / Presencial</option>
+</select>
+<div class="legenditem"><span class="dot wine"></span> Conferencia Virtual</div>
+<div class="legenditem"><span class="dot teal"></span> Taller Presencial</div>
+<div class="legenditem"><span class="dot gold"></span> Conf. Magistral / Presencial</div>
+</div>
+</aside>
+
+<!-- TIMELINE -->
+<div class="timeline" id="timeline">
+
+<!-- ===================== LUNES 23 ===================== -->
+<div class="daygroup" data-day="lunes">
+<div class="daylabel"><strong>Lunes 23 de noviembre</strong><span class="separator"></span><em>Día 1</em></div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">09:00 – 10:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">De las Palabras a la Inteligencia Artificial: PLN en Español</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dr_Victor_Giovanni_Morales_Trujillo_vhfoat.jpg" alt="Dr. Víctor Giovanni Morales Trujillo" onerror="this.style.display='none'"><b>Dr. Víctor Giovanni Morales Trujillo</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Procesamiento de Lenguaje Natural · Inteligencia Artificial</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">PLN · NLP · Español · Modelos de lenguaje</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Aprendí cómo el Procesamiento de Lenguaje Natural permite que los sistemas comprendan la estructura, el contexto y los matices del español. Me ayudó a dimensionar los retos actuales para entrenar modelos lingüísticos precisos en nuestro idioma.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dr_Victor_Giovanni_Morales_Trujillo_vhfoat.jpg" alt="Evidencia 01 - De las Palabras a la Inteligencia Artificial: PLN en Español" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dr_Victor_Giovanni_Morales_Trujillo_vhfoat.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #1 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">10:00 – 11:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dra._Yenny_Villuendas-Rey_kmb573.jpg" alt="Dra. Yenny Villuendas-Rey" onerror="this.style.display='none'"><b>Dra. Yenny Villuendas-Rey</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">IA Responsable · Ética en IA</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Sesgos algorítmicos · Transparencia · Inclusión digital</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Comprendí la importancia de auditar los conjuntos de datos para evitar sesgos algorítmicos y garantizar transparencia en la IA. Como desarrollador, me llevo el compromiso de diseñar soluciones tecnológicas más justas y equitativas.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dra._Yenny_Villuendas-Rey_kmb573.jpg" alt="Evidencia 02 - Innovación digital con Inteligencia Artificial responsable e inclusiva" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dra._Yenny_Villuendas-Rey_kmb573.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #2 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">11:00 – 12:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Mtra._Erika_Vilches_González_ragcjm.jpg" alt="Mtra. Erika Vilches González" onerror="this.style.display='none'"><b></b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Inteligencia Artificial · Futuro del trabajo</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">LLMs · Agentes de IA · Trabajo con IA</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Entendí que los modelos de lenguaje y agentes inteligentes no reemplazan nuestro criterio, sino que multiplican nuestra capacidad productiva. Aprendí estrategias prácticas para integrarlos en flujos de trabajo reales sin perder el control técnico.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Mtra._Erika_Vilches_González_ragcjm.jpg" alt="Evidencia 03 - No se acabó el futuro: cómo trabajar con IA, LLMs y agentes" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Mtra._Erika_Vilches_González_ragcjm.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #3 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">13:00 – 14:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Hackeando Mentes: La ingeniería Social y su impacto en México</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/MGTI_Ricardo_Luis_Ignacio_Sánchez_kpr6oe.jpg" alt="MGTI. Ricardo Luis Ignacio Sánchez" onerror="this.style.display='none'"><b>MGTI. Ricardo Luis Ignacio Sánchez</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Ciberseguridad · Ingeniería Social</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Ingeniería social · Phishing · Seguridad humana</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Me quedó claro que el factor humano suele ser el eslabón más vulnerable en ciberseguridad. Analicé cómo operan las técnicas de ingeniería social y phishing en México, reforzando la necesidad de fomentar una cultura de prevención digital.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/MGTI_Ricardo_Luis_Ignacio_Sánchez_kpr6oe.jpg" alt="Evidencia 04 - Hackeando Mentes: La ingeniería Social y su impacto en México" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/MGTI_Ricardo_Luis_Ignacio_Sánchez_kpr6oe.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #4 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">15:00 – 16:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">IA en entornos de desarrollo reales</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Ing._Irving_Jahir_Ramirez_Flores_bhreew.png" alt="Ing. Irving Jahir Ramirez Flores" onerror="this.style.display='none'"><b>Ing. Irving Jahir Ramirez Flores</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Inteligencia Artificial · Desarrollo de Software</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">IA aplicada · Desarrollo real · Producción</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Aprendí cómo se integra la inteligencia artificial en proyectos de software en producción más allá de los prototipos. Fue muy útil conocer las buenas prácticas para mantener la calidad del código, el rendimiento y la seguridad.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Ing._Irving_Jahir_Ramirez_Flores_bhreew.png" alt="Evidencia 05 - IA en entornos de desarrollo reales" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Ing._Irving_Jahir_Ramirez_Flores_bhreew.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #5 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">16:00 – 17:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Mtro._Alexander_Agudelo_Cardenas_j8uxav.png" alt="Mtro. Alexander Agudelo Cardenas" onerror="this.style.display='none'"><b>Mtro. Alexander Agudelo Cardenas</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Robótica · Arquitecturas Multimodales</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Robot navigation · NL Commands · Learning from Demonstration</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Descubrí cómo las arquitecturas multimodales combinan comandos en lenguaje natural con aprendizaje por demostración para guiar robots móviles. Me resultó fascinante ver la convergencia entre robótica autónoma e interacción humana.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Mtro._Alexander_Agudelo_Cardenas_j8uxav.png" alt="Evidencia 06 - Multimodal Architecture for Mobile Robot Navigation" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Mtro._Alexander_Agudelo_Cardenas_j8uxav.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #6 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="conferencia" data-day="lunes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill conferencia">● Conferencia Virtual</span><span class="timepill">17:00 – 18:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Análisis de datos para la toma de decisiones estratégicas</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dra_Lesly_Katherin_Herrera_Riveros_tcnvoz.png" alt="Dra. Lesly Katherin Herrera Riveros" onerror="this.style.display='none'"><b>Dra. Lesly Katherin Herrera Riveros</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Análisis de Datos · Toma de Decisiones</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Virtual</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Data analysis · Decisiones estratégicas · Business Intelligence</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Reforcé mi comprensión sobre cómo transformar datos crudos en información accionable para el negocio. Aprendí que una buena estrategia de análisis de datos reduce la incertidumbre y respalda decisiones directivas de alto impacto.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dra_Lesly_Katherin_Herrera_Riveros_tcnvoz.png" alt="Evidencia 07 - Análisis de datos para la toma de decisiones estratégicas" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dra_Lesly_Katherin_Herrera_Riveros_tcnvoz.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #7 · Lunes 23</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+</div><!-- /lunes -->
+
+<!-- ===================== MARTES 24 ===================== -->
+<div class="daygroup" data-day="martes">
+<div class="daylabel"><strong>Martes 24 de noviembre</strong><span class="separator"></span><em>Día 2</em></div>
+
+<div class="eventcard" data-type="magistral" data-day="martes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">09:00 – 10:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Que nadie robe tu sonrisa</h3><div class="presenter"><b>Paco de las empanadas</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Motivación · Actitud Positiva · Emprendimiento</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Resiliencia · Entusiasmo · Emprendimiento · Actitud</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Esta conferencia me dejó una gran lección sobre la actitud positiva, la resiliencia y la importancia de mantener el entusiasmo frente a los retos diarios y el emprendimiento, sin dejar que las críticas o los obstáculos apaguen nuestra motivación.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Evidencias/practica10.png" alt="Evidencia 08 - Que nadie robe tu sonrisa" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Evidencias/paco_empanadas.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #8 · Martes 24</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+</div><!-- /martes -->
+
+<!-- ===================== MIÉRCOLES 25 ===================== -->
+<div class="daygroup" data-day="miercoles">
+<div class="daylabel"><strong>Miércoles 25 de noviembre</strong><span class="separator"></span><em>Día 3</em></div>
+
+<div class="eventcard" data-type="magistral" data-day="miercoles">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Presencial</span><span class="timepill">09:00 – 09:50</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dr._Juan_Carlos_González_Islas_1_qaucdr.png" alt="Dr. Juan Carlos González Islas" onerror="this.style.display='none'"><b>Dr. Juan Carlos González Islas</b> · Centro Cultural Xicotepec</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">IA en Salud · Análisis de Movimiento</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Centro Cultural Xicotepec</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Marcha humana · Ambientes virtuales · IA biomédica</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Conocí cómo la inteligencia artificial y los ambientes virtuales permiten evaluar con precisión biomecánica la marcha humana. Me sorprendió el potencial de estas herramientas tecnológicas para apoyar procesos de rehabilitación médica.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dr._Juan_Carlos_González_Islas_1_qaucdr.png" alt="Evidencia 09 - Análisis de la marcha humana basado en inteligencia artificial" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dr._Juan_Carlos_González_Islas_1_qaucdr.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #9 · Miércoles 25</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="miercoles">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Presencial</span><span class="timepill">09:50 – 10:40</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Estado Actual de la Inteligencia Artificial</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dr._Félix_Agustín_Castro_Espinoza_hswb6k.jpg" alt="Dr. Felix Agustín Castro Espinoza" onerror="this.style.display='none'"><b>Dr. Felix Agustín Castro Espinoza</b> · Centro Cultural Xicotepec</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Inteligencia Artificial · Estado del arte</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Centro Cultural Xicotepec</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">IA · Tendencias · Estado actual · Avances</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Obtuve una panorámica clara sobre la evolución reciente, las capacidades y los límites reales de la inteligencia artificial actual. Esta charla me ayudó a distinguir entre tendencias pasajeras y avances con verdadero impacto científico.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dr._Félix_Agustín_Castro_Espinoza_hswb6k.jpg" alt="Evidencia 10 - Estado Actual de la Inteligencia Artificial" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dr._Félix_Agustín_Castro_Espinoza_hswb6k.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #10 · Miércoles 25</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="miercoles">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Presencial</span><span class="timepill">10:40 – 11:30</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Ing._Sergio_Cruz_Molina_1_kjtwq1.jpg" alt="Ing. Sergio Cruz Molina" onerror="this.style.display='none'"><b>Ing. Sergio Cruz Molina</b> · Centro Cultural Xicotepec</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Ciberseguridad · IA</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Centro Cultural Xicotepec</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Seguridad informática · Protección · Evolución digital</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Comprendí que la seguridad informática debe evolucionar al mismo ritmo que las herramientas basadas en IA. Aprendí sobre la importancia de proteger la infraestructura digital de forma proactiva ante amenazas automatizadas cada vez más sofisticadas.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Ing._Sergio_Cruz_Molina_1_kjtwq1.jpg" alt="Evidencia 11 - Conectar, proteger y evolucionar: seguridad informática" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Ing._Sergio_Cruz_Molina_1_kjtwq1.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #11 · Miércoles 25</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="miercoles">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Presencial</span><span class="timepill">12:00 – 12:50</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Machine Learning: aplicaciones en la salud</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dra._Abril_Valeria_Uriarte_Arcia_zyd5y4.jpg" alt="Dra. Abril Valeria Uriarte Arcia" onerror="this.style.display='none'"><b>Dra. Abril Valeria Uriarte Arcia</b> · Centro Cultural Xicotepec</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Machine Learning · Salud</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Centro Cultural Xicotepec</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">ML · Salud · Diagnóstico · Predicción</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Aprendí cómo los algoritmos de Machine Learning identifican patrones clínicos complejos para apoyar la detección oportuna de enfermedades. Me motivó ver cómo la ciencia de datos puede mejorar directamente la calidad de vida de las personas.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dra._Abril_Valeria_Uriarte_Arcia_zyd5y4.jpg" alt="Evidencia 12 - Machine Learning: aplicaciones en la salud" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dra._Abril_Valeria_Uriarte_Arcia_zyd5y4.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #12 · Miércoles 25</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="miercoles">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Presencial</span><span class="timepill">12:50 – 13:40</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">La transición hacia el diagnóstico Médico Aumentado por IA</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dr._Antonio_Alarcón_Paredes_uejicr.jpg" alt="Dr. Antonio Alarcón Paredes" onerror="this.style.display='none'"><b>Dr. Antonio Alarcón Paredes</b> · Centro Cultural Xicotepec</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">IA Médica · Diagnóstico Aumentado</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Centro Cultural Xicotepec</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Diagnóstico médico · IA aumentada · Medicina</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Entendí el concepto de diagnóstico aumentado, donde la IA actúa como un copiloto de apoyo para el especialista médico. Reflexioné sobre el equilibrio necesario entre la precisión de los modelos y el criterio clínico humano.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dr._Antonio_Alarcón_Paredes_uejicr.jpg" alt="Evidencia 13 - La transición hacia el diagnóstico Médico Aumentado por IA" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dr._Antonio_Alarcón_Paredes_uejicr.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #13 · Miércoles 25</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="miercoles">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Presencial</span><span class="timepill">13:40 – 14:30</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Dr._Elías_Jesús_Ventura_Molina_xofsjv.jpg" alt="Dr. Elías Jesús Ventura Molina" onerror="this.style.display='none'"><b>Dr. Elías Jesús Ventura Molina</b> · Centro Cultural Xicotepec</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">IA en Salud · Medicina del Sueño</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Centro Cultural Xicotepec</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Apnea obstructiva · IA diagnóstica · Sueño</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Descubrí cómo se aplican técnicas de IA para analizar señales fisiológicas y detectar la apnea obstructiva del sueño. Fue un gran ejemplo de cómo el procesamiento inteligente de datos resuelve problemas médicos concretos.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Dr._Elías_Jesús_Ventura_Molina_xofsjv.jpg" alt="Evidencia 14 - Descifrando el sueño: El impacto de la Inteligencia Artificial" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Dr._Elías_Jesús_Ventura_Molina_xofsjv.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #14 · Miércoles 25</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+</div><!-- /miercoles -->
+
+<!-- ===================== JUEVES 26 ===================== -->
+<div class="daygroup" data-day="jueves">
+<div class="daylabel"><strong>Jueves 26 de noviembre</strong><span class="separator"></span><em>Día 4</em></div>
+
+<div class="eventcard" data-type="taller" data-day="jueves">
+<div class="eventhead"><div><div class="metadata"><span class="typepill taller">● Taller Presencial</span><span class="timepill">08:00 – 10:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. I</h3><div class="presenter"><b>D.C.C. Gerardo Acevedo Sánchez · D.C.C. Rodolfo Salgado Rivera · Dr. Cornelio Yáñez Márquez (CIC-IPN)</b> · Lab 2</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Machine Learning · Ciencia de Datos</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Lab 2</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Scikit-Learn · ML · Predicción · Datos</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">En esta primera parte del taller aprendí a preparar y limpiar conjuntos de datos antes de entrenar un modelo predictivo. Practiqué el flujo básico con Scikit-Learn para estructurar correctamente variables y métricas de evaluación.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Evidencias/taller1.jpeg" alt="Evidencia 15 - De los Datos a la Predicción con Scikit-Learn I" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>Evidencia14.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #15 · Jueves 26</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="taller" data-day="jueves">
+<div class="eventhead"><div><div class="metadata"><span class="typepill taller">● Taller Presencial</span><span class="timepill">11:00 – 13:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. II</h3><div class="presenter"><b>D.C.C. Gerardo Acevedo Sánchez · D.C.C. Rodolfo Salgado Rivera · Dr. Cornelio Yáñez Márquez (CIC-IPN)</b> · Lab 2</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Machine Learning · Ciencia de Datos</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Lab 2</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Scikit-Learn · ML · Predicción · Modelos avanzados</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Continuando con el taller, profundicé en el ajuste, validación y comparación de distintos algoritmos de Machine Learning en Scikit-Learn. Logré consolidar cómo interpretar los resultados para elegir el modelo más adecuado.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Evidencias/taller2.jpeg" alt="Evidencia 16 - De los Datos a la Predicción con Scikit-Learn II" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>Evidencia15.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #16 · Jueves 26</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="taller" data-day="jueves">
+<div class="eventhead"><div><div class="metadata"><span class="typepill taller">● Taller Presencial</span><span class="timepill">14:00 – 18:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real, caso de uso OrbitaKids</h3><div class="presenter"><b>Ing. René Jesús Nochebuena Guerrero</b> · Lab 1</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Testing · Observabilidad</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Lab 1</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Pruebas automatizadas · Observabilidad · QA · OrbitaKids</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Aprendí la importancia de implementar pruebas automatizadas y herramientas de observabilidad desde etapas tempranas del desarrollo. Con el caso de uso OrbitaKids comprendí cómo detectar y diagnosticar fallos antes de que afecten al usuario.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Evidencias/taller3.jpeg" alt="Evidencia 17 - Houston, tenemos un bug: pruebas automatizadas" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>Evidencia16.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #17 · Jueves 26</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+</div><!-- /jueves -->
+
+<!-- ===================== VIERNES 27 ===================== -->
+<div class="daygroup" data-day="viernes">
+<div class="daylabel"><strong>Viernes 27 de noviembre</strong><span class="separator"></span><em>Día 5</em></div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">09:00 – 10:30</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">EL FRENÓN</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Duilio_Carrillo_3_ps1w8l.jpg" alt="Duilio Carrillo" onerror="this.style.display='none'"><b>Duilio Jared Carrillo González</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Emprendimiento · Mentalidad de crecimiento</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Fracaso como aprendizaje · Resiliencia · Crecimiento</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Esta charla magistral me dejó una valiosa lección sobre la resiliencia, la disciplina y cómo superar los momentos de pausa o adversidad. Aprendí a convertir los tropiezos en impulso para retomar metas profesionales y personales.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Duilio_Carrillo_3_ps1w8l.jpg" alt="Evidencia 18 - EL FRENÓN" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Duilio_Carrillo_3_ps1w8l.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #18 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">11:00 – 11:30</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">¿IA-tu sabes?</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Lic._Raúl_Eduardo_Gonzalez_Argote_b9sc4b.png" alt="L.S.C.A. Raúl Eduardo Gonzalez Argote" onerror="this.style.display='none'"><b>L.S.C.A. Raúl Eduardo Gonzalez Argote</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Inteligencia Artificial · Divulgación</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">IA · Conocimiento · Divulgación tecnológica</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Reflexioné sobre nuestro nivel real de preparación y conocimiento frente al avance acelerado de la inteligencia artificial. Me motivó a seguir capacitándome de forma continua y con pensamiento crítico sobre las nuevas herramientas.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Lic._Raúl_Eduardo_Gonzalez_Argote_b9sc4b.png" alt="Evidencia 19 - ¿IA-tu sabes?" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Lic._Raúl_Eduardo_Gonzalez_Argote_b9sc4b.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #19 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">11:30 – 12:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Ing.Fernando_Aguilar_zkn5fi.jpg" alt="Ing. Fernando Alberto Aguilar Cano" onerror="this.style.display='none'"><b>Cancha Techada</b></div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Educación · IA en la Enseñanza</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Copilotos de IA · Educación · Código · Algoritmos</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Comprendí cómo los copilotos de IA están transformando la manera de aprender y enseñar programación y algoritmos. Aprendí que aprovecharlos como tutores interactivos fortalece la comprensión lógica en lugar de solo copiar código.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Ing.Fernando_Aguilar_zkn5fi.jpg" alt="Evidencia 20 - Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Ing.Fernando_Aguilar_zkn5fi.jpg</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #20 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">12:45 – 13:30</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">¿De qué escuela vienes?</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/Ing._Rodolfo_J._Cuevas_Cabrera_djiofs.png" alt="I.T.I.C. Rodolfo J. Cuevas Cabrera" onerror="this.style.display='none'"><b>I.T.I.C. Rodolfo J. Cuevas Cabrera</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Identidad Institucional · Formación</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Identidad · Formación · Escuela · Valor profesional</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Me hizo valorar el papel de nuestra formación académica y la identidad institucional al salir al mundo laboral. Aprendí que la ética, la iniciativa y la preparación constante marcan la diferencia en cualquier entorno profesional.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/Ing._Rodolfo_J._Cuevas_Cabrera_djiofs.png" alt="Evidencia 21 - ¿De qué escuela vienes?" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/Ing._Rodolfo_J._Cuevas_Cabrera_djiofs.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #21 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">13:30 – 14:15</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Del Código al Dato: Construyendo la Tecnología del Futuro</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/ISC_Uriel_Leal_Romero_-_Innovattia_tr9bji.png" alt="Ing. Uriel Arturo Leal Romero" onerror="this.style.display='none'"><b>Ing. Uriel Arturo Leal Romero</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Desarrollo · Datos · Futuro Tech</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Código · Datos · Tecnología del futuro</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Entendí la transición tecnológica actual donde el código sirve de puente para capturar, procesar y dar valor a los datos. Me quedó claro que dominar tanto el desarrollo como la analítica es clave para construir tecnología relevante.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/ISC_Uriel_Leal_Romero_-_Innovattia_tr9bji.png" alt="Evidencia 22 - Del Código al Dato: Construyendo la Tecnología del Futuro" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/ISC_Uriel_Leal_Romero_-_Innovattia_tr9bji.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #22 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">14:15 – 15:00</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Más Allá del Producto: Personas, Procesos e Innovación</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/ITIC_Edith_Calva_Pacheco_-_Innovattia_kcuxge.png" alt="I.T.I.C. Edith Calva Pacheco" onerror="this.style.display='none'"><b>I.T.I.C. Edith Calva Pacheco</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Gestión · Innovación · Procesos</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Personas · Procesos · Innovación · Producto</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Aprendí que un gran producto tecnológico no basta por sí solo si no está respaldado por equipos sólidos y procesos bien definidos. La verdadera innovación nace cuando se alinean las personas, la metodología y la visión.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/ITIC_Edith_Calva_Pacheco_-_Innovattia_kcuxge.png" alt="Evidencia 23 - Más Allá del Producto: Personas, Procesos e Innovación" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/ITIC_Edith_Calva_Pacheco_-_Innovattia_kcuxge.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #23 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+<div class="eventcard" data-type="magistral" data-day="viernes">
+<div class="eventhead"><div><div class="metadata"><span class="typepill magistral">● Conferencia Magistral</span><span class="timepill">15:00 – 15:45</span><span class="statuspill">✅ Asistencia Registrada</span></div><h3 class="eventtitle">Ecosistemas Digitales</h3><div class="presenter"><img class="speaker-avatar" src="./Congreso NEXT 2026_files/MBA_Perla_Salcedo_Sanchez_-_Innovattia_rga9k4.png" alt="M.B.A. Perla Salcedo Sánchez" onerror="this.style.display='none'"><b>M.B.A. Perla Salcedo Sánchez</b> · Cancha Techada</div></div></div>
+<div class="archify"><div class="archcell"><div class="archtag">Eje temático</div><div class="archtext">Ecosistemas Digitales · Transformación</div></div><div class="archcell"><div class="archtag">Modalidad / Sede</div><div class="archtext">Presencial / Cancha Techada</div></div><div class="archcell"><div class="archtag">Conceptos clave</div><div class="archtext">Ecosistemas digitales · Plataformas · Transformación digital</div></div></div>
+<div class="reflbox"><details><summary>✎ Espacio de reflexión</summary><textarea placeholder="Escribe aquí tu reflexión sobre esta actividad…">Comprendí cómo se interconectan plataformas, servicios y usuarios dentro de los ecosistemas digitales modernos. Aprendí a visualizar las soluciones de software no como piezas aisladas, sino como parte de una red que genera valor conjunto.</textarea></details></div>
+<div class="evidencebox"><div class="evlabel">Evidencia fotográfica</div><div class="evimg-wrap"><img src="./Congreso NEXT 2026_files/MBA_Perla_Salcedo_Sanchez_-_Innovattia_rga9k4.png" alt="Evidencia 24 - Ecosistemas Digitales" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=evplaceholder>📷 Imagen pendiente: <strong>./Congreso NEXT 2026_files/MBA_Perla_Salcedo_Sanchez_-_Innovattia_rga9k4.png</strong></div>'"></div></div>
+<div class="cardfooter"><small>Actividad #24 · Viernes 27</small><button class="toggle-details" onclick="this.closest('.eventcard').classList.toggle('expanded')">▸ Detalles</button></div>
+</div>
+
+</div><!-- /viernes -->
+
+</div><!-- /timeline -->
+</div><!-- /workspace -->
+</main>
+
+<footer class="footer"><div class="outer footerinner">
+<div class="footer-logos-title">Patrocinadores 2° Congreso NEXT</div>
+<div class="footer-logos">
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/Lider_id99xj.jpg" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/la_terraza_logo.jpg__1_-removebg-preview_pbifiz.png" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/HUGAR_LOGO.jpg__1_-removebg-preview_bzpfng.png" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/ARISTOTELES-removebg-preview_psanlo.png" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/DON_MUNDO-removebg-preview_mmhapj.png" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/Omanantial__1_-removebg-preview_c1mxex.png" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+  <span class="footer-logo-chip"><img src="./Congreso NEXT 2026_files/Miguel_Angel_Morales__1_-removebg-preview_psq7vc.png" alt="Patrocinador" onerror="this.parentElement.style.display='none'"></span>
+</div>
+<div>
+  <div class="footer-inst">
+    <img src="./Congreso NEXT 2026_files/logo_1-t_ErDJxY.png" alt="Logo institucional 1" onerror="this.style.display='none'">
+    <img src="./Congreso NEXT 2026_files/logo_2-DbfjZHkH.png" alt="Logo institucional 2" onerror="this.style.display='none'">
+    <img src="./Congreso NEXT 2026_files/logo_3-DU-JCJG_.png" alt="Logo institucional 3" onerror="this.style.display='none'">
+    <img src="./Congreso NEXT 2026_files/logo_4-BjWQBzEf.png" alt="Logo institucional 4" onerror="this.style.display='none'">
+    <img src="./Congreso NEXT 2026_files/logo_5-DDGjGsFA.png" alt="Logo institucional 5" onerror="this.style.display='none'">
+  </div>
+</div>
+<p>2.º Congreso Internacional NEXT UTXJ 2026 · Tecnologías de la Información · Xicotepec de Juárez, Puebla<br>23 – 27 de noviembre de 2026</p>
+</div></footer>
+
+<script>
+(function(){
+  /* Day filter */
+  const dayBtns = document.querySelectorAll('.daybtn');
+  const dayGroups = document.querySelectorAll('.daygroup');
+  const typeFilter = document.getElementById('typeFilter');
+
+  function applyFilters(){
+    const selDay = document.querySelector('.daybtn.selected');
+    const day = selDay ? selDay.dataset.day : 'todos';
+    const type = typeFilter.value;
+
+    dayGroups.forEach(g => {
+      const dayMatch = day === 'todos' || g.dataset.day === day;
+      g.style.display = dayMatch ? '' : 'none';
+      if(dayMatch){
+        g.querySelectorAll('.eventcard').forEach(c => {
+          const typeMatch = type === 'todos' || c.dataset.type === type;
+          c.style.display = typeMatch ? '' : 'none';
+        });
+      }
+    });
+  }
+
+  dayBtns.forEach(btn => {
+    btn.addEventListener('click', function(){
+      dayBtns.forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      applyFilters();
+    });
+  });
+
+  typeFilter.addEventListener('change', applyFilters);
+
+  /* Update counts */
+  function updateCounts(){
+    const all = document.querySelectorAll('.eventcard').length;
+    document.getElementById('countAll').textContent = all;
+    ['lunes','martes','miercoles','jueves','viernes'].forEach(d => {
+      const n = document.querySelectorAll('.eventcard[data-day="'+d+'"]').length;
+      const id = 'count' + {lunes:'Lun',martes:'Mar',miercoles:'Mie',jueves:'Jue',viernes:'Vie'}[d];
+      const el = document.getElementById(id);
+      if(el) el.textContent = n;
+    });
+  }
+  updateCounts();
+})();
+</script>
+</body>
+</html>
