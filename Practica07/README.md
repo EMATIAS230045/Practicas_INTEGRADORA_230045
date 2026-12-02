@@ -1,6 +1,6 @@
 # 📅 Congreso Internacional NEXT UTXJ 2026 — Línea de Tiempo Interactiva
 
-Aplicación web estática que presenta el **itinerario interactivo, evidencias fotográficas y reflexiones personales de aprendizaje** del **2.º Congreso Internacional NEXT UTXJ 2026** (Tecnologías de la Información), desarrollado como parte de la materia **Integradora** en la Universidad Tecnológica de Xicotepec de Juárez (UTXJ).
+Aplicación web estática que presenta el **itinerario interactivo, evidencias fotográficas y reflexiones personales de aprendizaje** (estructuradas en **Conclusiones**, **Puntos de interés** y **Reto Personal**) del **2.º Congreso Internacional NEXT UTXJ 2026** (Tecnologías de la Información), desarrollado como parte de la materia **Integradora** en la Universidad Tecnológica de Xicotepec de Juárez (UTXJ).
 
 ---
 
@@ -25,7 +25,7 @@ Aplicación web estática que presenta el **itinerario interactivo, evidencias f
 - **Registro de participación por actividad:**
   - Insignia de estatus de asistencia (`✅ Asistencia Registrada`).
   - Panel expandible (`▸ Detalles`) con eje temático, modalidad/sede y conceptos clave.
-  - Espacio de **reflexión personal** editable (`<textarea>`) y sección de **evidencia fotográfica**.
+  - Espacio de **reflexión personal** en primera persona estructurado en tres apartados por cada actividad: **Conclusiones**, **Puntos de interés** y **Reto Personal**, junto con la sección de **evidencia fotográfica**.
 - **Diseño responsivo e imprimible:** Adaptado para escritorio, dispositivos móviles y exportación/impresión en formato A4.
 
 ---
